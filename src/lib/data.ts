@@ -6,7 +6,8 @@ import type { Listing } from "./types";
 // Swap this at launch: set SHEET_CSV_URL in the environment (Vercel project
 // settings) to the "Publish to web -> CSV" link for the Listings tab of the
 // Google Sheet. Until then, the site builds from the local snapshot below.
-const SHEET_CSV_URL = process.env.SHEET_CSV_URL;
+// Read at request time (Cloudflare Workers populate process.env per request).
+const sheetCsvUrl = (): string | undefined => process.env.SHEET_CSV_URL;
 
 function slugify(input: string): string {
   return input
@@ -88,6 +89,7 @@ function rowsToListings(rows: Record<string, string>[]): Listing[] {
 }
 
 async function loadCsvText(): Promise<string> {
+  const SHEET_CSV_URL = sheetCsvUrl();
   if (SHEET_CSV_URL) {
     const res = await fetch(SHEET_CSV_URL, { next: { revalidate: 3600 } });
     if (res.ok) return res.text();
@@ -141,6 +143,7 @@ export interface PendingSubmission {
 // after an approve/reject the admin needs to see the sheet's true current
 // state immediately, not a stale hour-old snapshot.
 async function loadCsvTextFresh(): Promise<string> {
+  const SHEET_CSV_URL = sheetCsvUrl();
   if (SHEET_CSV_URL) {
     const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
     if (res.ok) return res.text();
