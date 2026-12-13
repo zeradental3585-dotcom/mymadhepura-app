@@ -5,5 +5,9 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "binding": "ASSETS", "directory": ".open-next/assets" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "keep_vars": true,
+  "vars": {
+    "SHEET_CSV_URL": "https://docs.google.com/spreadsheets/d/1LsWPpeCueL_ibTmnfajFT7VzL5wVtkemMJTCOuTPg-s/gviz/tq?tqx=out:csv&gid=0"
+  }
 }
