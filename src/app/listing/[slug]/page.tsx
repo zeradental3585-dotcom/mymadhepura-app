@@ -1,5 +1,6 @@
 import { getAllListings, getListingBySlug } from "@/lib/data";
 import Image from "next/image";
+import CategoryArt from "@/components/CategoryArt";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -95,7 +96,9 @@ export default async function ListingPage({
         <div className="relative h-64 w-full bg-brand-light sm:h-80">
           {listing.imageUrl ? (
             <Image src={listing.imageUrl} alt={listing.name} fill unoptimized className="object-cover" />
-          ) : null}
+          ) : (
+            <CategoryArt category={listing.category} name={listing.name} large />
+          )}
         </div>
         <div className="p-6 sm:p-8">
           <span className="rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand-dark">
