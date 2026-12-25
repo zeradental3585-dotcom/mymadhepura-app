@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CategoryArt from "@/components/CategoryArt";
 import type { Listing } from "@/lib/types";
 
 export default function ListingCard({ listing }: { listing: Listing }) {
@@ -18,9 +19,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
             className="object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-brand-dark/40">
-            {listing.name.slice(0, 1)}
-          </div>
+          <CategoryArt category={listing.category} name={listing.name} />
         )}
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-dark shadow-sm">
           {listing.category}
